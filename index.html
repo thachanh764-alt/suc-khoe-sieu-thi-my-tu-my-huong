@@ -20,6 +20,9 @@ h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em;line-height:1.15}
 .tab{display:flex;background:rgba(255,255,255,.85);border:1px solid var(--vien);border-radius:16px;padding:5px;gap:4px;box-shadow:0 4px 14px rgba(20,60,30,.06)}
 .tab button{border:0;background:transparent;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;font-family:inherit;color:var(--mo);cursor:pointer;white-space:nowrap}
 .tab button.chon{background:#127f42;color:#fff;box-shadow:0 2px 8px rgba(5,122,52,.2)}
+.nutAnh{border:1px solid var(--vien);background:#fff;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;font-family:inherit;color:#127f42;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(20,60,30,.06)}
+.nutAnh:disabled{opacity:.6}
+@media(max-width:820px){.nutdau{width:100%}.nutAnh{padding:10px 10px;font-size:13px}}
 .luoi{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
 .the{background:#fff;border:1px solid var(--vien);border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(15,40,25,.04),0 8px 24px rgba(15,40,25,.05);position:relative;overflow:hidden;min-width:0}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
@@ -119,7 +122,7 @@ svg text{font-family:inherit}
 <div class="khung">
   <div class="dau">
     <div class="logo"><div class="o">BHX</div><div><div class="nho">Sức khoẻ siêu thị Mỹ Tú - Mỹ Hương</div><h1 id="ten">…</h1><div class="phu" id="capnhat"></div></div></div>
-    <div class="tab" id="tab"></div>
+    <div style="display:flex;gap:8px;align-items:center" class="nutdau"><div class="tab" id="tab"></div><button id="xuatAnh" class="nutAnh" title="Xuất ảnh">📷 Xuất ảnh</button></div>
   </div>
   <div class="luoi" id="noidung"></div>
   <div class="chan">Số lấy tự động từ POS mỗi giờ · doanh thu chưa VAT · cùng kỳ = cùng số ngày tháng trước</div>
@@ -272,6 +275,22 @@ function ve(){
   document.getElementById('noidung').innerHTML=h.join('');
 }
 document.getElementById('tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k){chon=b.dataset.k;ve();window.scrollTo({top:0,behavior:'smooth'});}});
+
+document.getElementById('xuatAnh').addEventListener('click',async()=>{
+  const nut=document.getElementById('xuatAnh');nut.disabled=true;const cu=nut.textContent;nut.textContent='Đang tạo ảnh…';
+  try{
+    if(!window.htmlToImage){await new Promise((ok,loi)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';sc.onload=ok;sc.onerror=loi;document.head.appendChild(sc);});}
+    const khung=document.querySelector('.khung'),dau=document.querySelector('.dau');
+    const pos=dau.style.position;dau.style.position='static';
+    const url=await htmlToImage.toPng(khung,{pixelRatio:2,backgroundColor:'#f4f6f5',filter:(n)=>!(n.id==='xuatAnh'||(n.classList&&n.classList.contains('tab')))});
+    dau.style.position=pos;
+    const s=D.shops[chon],ten=`suc-khoe-${chon}-${D.capNhat.slice(0,10)}.png`;
+    const blob=await (await fetch(url)).blob(),file=new File([blob],ten,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:s.ten});}catch(_){}}
+    else{const a=document.createElement('a');a.href=url;a.download=ten;document.body.appendChild(a);a.click();a.remove();}
+  }catch(e){alert('Chưa tạo được ảnh, anh thử lại giúp em.');}
+  nut.disabled=false;nut.textContent=cu;
+});
 let rs;window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>D&&ve(),200)});
 (window.DATA?Promise.resolve(window.DATA):fetch('data.json?'+Date.now()).then(r=>r.json())).then(j=>{D=j;ve();}).catch(()=>{document.getElementById('noidung').innerHTML='<div class="the c12">Chưa tải được số liệu.</div>'});
 </script>
