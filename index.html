@@ -154,6 +154,7 @@ function vong(phan,tg){
   <div class="giua"><div><b>${p1(phan)}%</b><span>mục tiêu tháng</span></div></div></div>`;
 }
 function bieuDoNgay(s){
+  s={...s,ngay:s.ngay.filter(x=>x.d<D.homNay)};
   const n=Math.max(s.ngay.length,7),w=HEP()?420:760,h=HEP()?230:250,p=10,bw=(w-p*2)/n;
   const mx=Math.max(1,...s.ngay.map(x=>x.dt),...s.cungKy.filter(x=>x.d<=n).map(x=>x.dt));
   const can=s.canMoiNgay,yC=h-28-(h-58)*can/mx;let o=`<defs><linearGradient id="cx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3bb273"/><stop offset="1" stop-color="#127f42"/></linearGradient><linearGradient id="cd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1a3a3"/><stop offset="1" stop-color="#d9534f"/></linearGradient></defs>`;
@@ -228,9 +229,6 @@ function ve(){
    <div><span>Đang mỗi ngày</span><b>${tr(s.dangMoiNgay)} tr</b><span>${s.dangMoiNgay>=s.canMoiNgay?'✅ đủ nhịp':'⚠️ thiếu '+tr(s.canMoiNgay-s.dangMoiNgay)+' tr'}</span></div></div>${nhip(s)}</div>`);
   const mV=[['#127f42','#fbfcfb','#e9eeeb']];
   h.push(`<div class="c4 cotP">
-    ${the('','⏱️',['#127f42','#eef3f0'],'Hôm nay '+z(D.homNay)+'/'+th,'đang bán',`<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="gt-to">${hn?tr(hn.dt):'0,0'}<small>triệu</small></div><span class="chip" style="background:#f1f5f9;color:#334155">${hn?sl(hn.bill):0} bill</span></div>
-      <div class="vach" style="margin-top:10px;height:10px"><i style="width:${hn?Math.min(100,hn.dt/(s.canMoiNgay||1)*100):0}%;background:#127f42"></i></div>
-      <div class="phu">Được ${hn?Math.round(hn.dt/(s.canMoiNgay||1)*100):0}% mức cần ${tr(s.canMoiNgay)} tr/ngày (chưa chốt ngày)</div>`)}
     ${the('','🎯',['#127f42','#eef3f0'],'Việc cần làm',s.viec.length+' việc',s.viec.length?`<ol class="viec">${s.viec.map((v,i)=>{const m=mV[0];return `<li style="--nm:${m[0]};--nn:${m[1]};--nv:${m[2]}"><span class="so">${i+1}</span><span>${esc(v)}</span></li>`}).join('')}</ol>`:'<div class="trong">Không có cảnh báo 👍</div>')}
   </div>`);
   const kp=(ic,m,mn,tieu,gt,don,ss,arr,ckA)=>`<div class="the kpi c3"><div class="dinh" style="--m:${m}"></div><div class="tieude"><span class="ic" style="background:${mn};color:${m}">${ic}</span>${tieu}</div><div class="gt-to">${gt}<small>${don}</small></div><div class="ss">${ss}</div>${spark(arr,m,ckA)}</div>`;
@@ -243,7 +241,7 @@ function ve(){
   h.push(`<div class="muc">📊 Doanh thu & khách hàng</div>`);
   h.push(the('c7','📅',['#127f42','#eef3f0'],'Doanh thu từng ngày','triệu · so cùng ngày tháng trước',bieuDoNgay(s)));
   h.push(the('c5','⏰',['#127f42','#eef3f0'],'Khách theo giờ','bill trung bình/ngày',bieuDoGio(s.theoGio)));
-  const dN=s.ngay.map(a=>{const b=s.cungKy.find(x=>x.d===a.d),nay=a.d===D.homNay,q=b?pt(a.dt,b.dt):0,gb=a.bill?a.dt/a.bill:0;
+  const dN=s.ngay.filter(x=>x.d<D.homNay).map(a=>{const b=s.cungKy.find(x=>x.d===a.d),nay=a.d===D.homNay,q=b?pt(a.dt,b.dt):0,gb=a.bill?a.dt/a.bill:0;
     return `<tr${nay?' style="background:#f8faf9"':''}><td><b>${z(a.d)}/${th}</b>${nay?' <span class="chip" style="background:#f1f5f9;color:#475569;padding:2px 7px">đang bán</span>':''}</td><td><b>${tr(a.dt)}</b></td><td style="color:#64748b">${b?tr(b.dt):'–'}</td><td>${b&&!nay?`<span class="pt" style="background:${q>=0?'#e8f7ee':'#ffe9e9'};color:${q>=0?'#057a34':'#e03131'}">${q>=0?'+':''}${p1(q)}%</span>`:'–'}</td><td>${sl(a.bill)}</td><td>${Math.round(gb/1000)}k</td><td style="font-weight:700">${tr(a.dtOn)}</td><td>${!nay?(a.dt>=s.canMoiNgay?'<span class="chip" style="background:#e8f7ee;color:#057a34">✓ đạt</span>':'<span class="chip" style="background:#f8f1f0;color:#b03a2e">thiếu '+tr(s.canMoiNgay-a.dt)+'</span>'):''}</td></tr>`;}).join('');
   h.push(the('c12','🗓️',['#127f42','#eef3f0'],'Chi tiết từng ngày','triệu đồng · vuốt ngang trên điện thoại',`<div class="cuon"><table class="bang"><thead><tr><th>Ngày</th><th>Doanh thu</th><th>Cùng kỳ</th><th>So sánh</th><th>Bill</th><th>Giá trị bill</th><th>Online</th><th>So mức cần</th></tr></thead><tbody>${dN}
     <tr style="background:#f1f8f3"><td><b>Lũy kế ${n} ngày</b></td><td><b>${tr(s.lk.dt)}</b></td><td style="color:#64748b">${tr(s.lkCK.dt)}</td><td><span class="pt" style="background:${pDT>=0?'#e8f7ee':'#ffe9e9'};color:${pDT>=0?'#057a34':'#e03131'}">${pDT>=0?'+':''}${p1(pDT)}%</span></td><td><b>${sl(s.lk.bill)}</b></td><td><b>${Math.round(gtb/1000)}k</b></td><td style="font-weight:800">${tr(s.lk.dtOn)}</td><td></td></tr></tbody></table></div>`));
