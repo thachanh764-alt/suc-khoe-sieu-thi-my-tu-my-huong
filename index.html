@@ -213,7 +213,7 @@ function ve(){
   document.getElementById('ten').textContent=s.ten;
   const n=s.soNgayChot,th=D.thang.slice(0,2);
   document.getElementById('capnhat').textContent=`Cập nhật ${D.capNhat.slice(11)} · ${D.capNhat.slice(8,10)}/${D.capNhat.slice(5,7)} · lũy kế tới hết ${z(n)}/${th}`;
-  document.getElementById('tab').innerHTML=['8104','29778','tong'].filter(k=>D.shops[k]).map(k=>`<button class="${k===chon?'chon':''}" data-k="${k}">${esc(D.shops[k].gon)}</button>`).join('');
+  document.getElementById('tab').innerHTML=['8104','29778'].filter(k=>D.shops[k]).map(k=>`<button class="${k===chon?'chon':''}" data-k="${k}">${esc(D.shops[k].gon)}</button>`).join('');
   const xong=s.ngay.filter(x=>x.d<D.homNay),ck=s.cungKy.filter(x=>x.d<=n);
   const pDT=pt(s.lk.dt,s.lkCK.dt),phan=s.lk.dt/s.target*100,tg=n/D.soNgayThang*100;
   const gtb=s.lk.bill?s.lk.dt/s.lk.bill:0,gtbCK=s.lkCK.bill?s.lkCK.dt/s.lkCK.bill:0,hn=s.homNayTam,h=[];
