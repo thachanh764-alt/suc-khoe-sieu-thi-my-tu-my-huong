@@ -29,7 +29,7 @@ h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em;line-height:1.15}
 .gvThe .t{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:6px}
 .gvThe .o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;font-size:12px;color:var(--mo)}
 .gvThe .o b{display:block;font-size:14px;color:var(--chu);font-variant-numeric:tabular-nums}
-.luoi{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.luoi{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row dense}
 .the{background:#fff;border:1px solid var(--vien);border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(15,40,25,.04),0 8px 24px rgba(15,40,25,.05);position:relative;overflow:hidden;min-width:0}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
 .tieude{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#334155;margin:0 0 12px}
@@ -267,7 +267,7 @@ function ve(){
     <tr style="background:#f1f8f3"><td><b>Tổng Fresh</b></td><td><b>${tr(T.dt)}</b></td><td style="color:#64748b"><b>${tr(T.gv)}</b></td><td>${tl(tlT)}</td><td class="${mau(T.ln)}"><b>${T.ln<0?'−':''}${tr(Math.abs(T.ln),2)}</b></td><td style="color:#64748b">${tr(T.ln3,2)}</td><td class="${mau(T.chenh)}"><b>${T.chenh>=0?'+':'−'}${tr(Math.abs(T.chenh),2)}</b></td><td style="color:#64748b">${T.gvHN?tr(T.gvHN,2):'–'}</td></tr></tbody></table></div>
     <div class="phu" style="margin-top:8px">DT / giá vốn dưới 1,00 là đang bán thấp hơn giá vốn (lỗ). Chênh lệch = LN lũy kế so LN trung bình 3 tháng trước.</div>`));}
   if(s.mmkk){const m=s.mmkk,mx=Math.max(1,...m.theoNganh.map(x=>Math.abs(x.tien)));
-    h.push(the('c6','🔍',['#127f42','#eef3f0'],'Mất mát kiểm kê tháng này',m.soDong+' dòng kiểm',`<div class="stat3"><div style="--b:#f6f8f7;--c:#c92a2a"><span>Mất</span><b>${tr(m.tienMat,2)} tr</b></div><div style="--b:#f6f8f7;--c:#057a34"><span>Dư</span><b>${tr(m.tienDu,2)} tr</b></div><div style="--b:#f6f8f7;--c:#334155"><span>Ròng</span><b>${tr(m.rong,2)} tr</b></div></div>
+    h.push('<div class="ngat" style="display:none"></div>');h.push(the('c6','🔍',['#127f42','#eef3f0'],'Mất mát kiểm kê tháng này',m.soDong+' dòng kiểm',`<div class="stat3"><div style="--b:#f6f8f7;--c:#c92a2a"><span>Mất</span><b>${tr(m.tienMat,2)} tr</b></div><div style="--b:#f6f8f7;--c:#057a34"><span>Dư</span><b>${tr(m.tienDu,2)} tr</b></div><div style="--b:#f6f8f7;--c:#334155"><span>Ròng</span><b>${tr(m.rong,2)} tr</b></div></div>
       ${m.theoNganh.map(x=>`<div class="dong" style="border:0;padding:4px 0 0"><span class="ten">${esc(x.ten)}</span><span class="gt ${x.tien>0?'giam':'tang'}">${x.tien>0?'−':'+'}${tr(Math.abs(x.tien),2)} tr</span></div><div class="vach"><i style="width:${Math.abs(x.tien)/mx*100}%;background:${x.tien>0?'#d98880':'#7fbf97'}"></i></div>`).join('')}`));
     h.push(the('c6','📦',['#127f42','#eef3f0'],'Sản phẩm mất nhiều tiền nhất','SL · tiền',m.topSP.length?m.topSP.map((x,i)=>`<div class="dong"><span class="hang" style="background:${i<3?'#334155':'#cbd5e1'}">${i+1}</span><span class="ten">${esc(x.ten)}${tenShop(x)}</span><span class="gt">${sl(x.sl)} · <span class="giam">${tr(x.tien,2)} tr</span></span></div>`).join(''):'<div class="trong">Không có mất mát.</div>'));}
   if(s.huyGG){const g=s.huyGG,tongLy=g.lyDo.reduce((t,x)=>t+x.phieu,0);
@@ -280,7 +280,7 @@ function ve(){
       <div class="cot2"><div><div class="chip" style="background:#f1f5f9;color:#334155;margin-bottom:6px">Tồn âm nhiều nhất</div>${t.topAm.map((x,i)=>`<div class="dong"><span class="hang" style="background:${i<3?'#334155':'#cbd5e1'}">${i+1}</span><span class="ten">${esc(x.ten)}${tenShop(x)}</span><span class="gt giam">${sl(x.ton)}</span></div>`).join('')||'<div class="trong">Không có.</div>'}</div>
       <div><div class="chip" style="background:#f1f5f9;color:#334155;margin-bottom:6px">Hết hàng theo ngành (số mã)</div>${t.hetTheoNganh.map(x=>`<div class="dong"><span class="ten">${esc(x.ten)}</span><span class="gt">${x.ma}</span></div>`).join('')||'<div class="trong">Không có.</div>'}</div></div>`));}
   document.getElementById('noidung').innerHTML=h.join('');
-  let p=1;for(const c of document.getElementById('noidung').children){if(c.classList.contains('muc'))p++;c.dataset.p=p;}
+  let p=1;for(const c of document.getElementById('noidung').children){if(c.classList.contains('muc')||c.classList.contains('ngat'))p++;c.dataset.p=p;}
 }
 document.getElementById('tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k){chon=b.dataset.k;ve();window.scrollTo({top:0,behavior:'smooth'});}});
 
@@ -294,13 +294,14 @@ document.getElementById('xuatAnh').addEventListener('click',async()=>{
     dau.style.position='static';
     for(let k=1;k<=tong;k++){
       nut.textContent=`Đang tạo ảnh ${k}/${tong}…`;
-      ds.forEach(c=>{c.style.display=(+c.dataset.p===k)?'':'none';});
+      ds.forEach(c=>{c.style.display=(+c.dataset.p===k&&!c.classList.contains('ngat'))?'':'none';});
       await new Promise(r=>setTimeout(r,120));
-      const url=await htmlToImage.toPng(document.querySelector('.khung'),{pixelRatio:2,backgroundColor:'#f4f6f5',filter:(n)=>!(n.id==='xuatAnh'||(n.classList&&n.classList.contains('tab')))});
+      const kh=document.querySelector('.khung'),pr=Math.max(1,Math.min(2,7000/kh.offsetHeight,7000/kh.offsetWidth));
+      const url=await htmlToImage.toPng(kh,{pixelRatio:pr,backgroundColor:'#f4f6f5',filter:(n)=>!(n.id==='xuatAnh'||(n.classList&&n.classList.contains('tab')))});
       const blob=await (await fetch(url)).blob();files.push(new File([blob],`suc-khoe-${chon}-${ngay}-trang${k}.png`,{type:'image/png'}));
     }
   }catch(e){alert('Chưa tạo được ảnh, anh thử lại giúp em.');}
-  ds.forEach(c=>{c.style.display='';});dau.style.position=pos;
+  ds.forEach(c=>{c.style.display=c.classList.contains('ngat')?'none':'';});dau.style.position=pos;
   if(files.length){
     if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:s.ten});}catch(_){}}
     else for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,400));}
