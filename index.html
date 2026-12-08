@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#057a34">
+<title>2 Siêu Thị · Huỳnh Hữu Nghĩa & Mỹ Tú</title>
+<style>
+:root{--x1:#057a34;--mo:#64748b;--vien:#e6ece8;--chu:#14211a;--do:#e03131}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--chu);-webkit-font-smoothing:antialiased;
+  background:#f4f6f5;min-height:100vh}
+.khung{max-width:1240px;margin:0 auto;padding:18px 18px 70px}
+.dau{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .o{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0ea84f,#057a34);display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;box-shadow:0 6px 16px rgba(5,122,52,.35);flex:none}
+.nho{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--x1);font-weight:800}
+h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.phu{font-size:13px;color:var(--mo)}
+.tab{display:flex;background:rgba(255,255,255,.85);border:1px solid var(--vien);border-radius:16px;padding:5px;gap:4px;box-shadow:0 4px 14px rgba(20,60,30,.06)}
+.tab button{border:0;background:transparent;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;font-family:inherit;color:var(--mo);cursor:pointer;white-space:nowrap}
+.tab button.chon{background:#127f42;color:#fff;box-shadow:0 2px 8px rgba(5,122,52,.2)}
+.luoi{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.the{background:#fff;border:1px solid var(--vien);border-radius:22px;padding:18px;box-shadow:0 1px 2px rgba(15,40,25,.04),0 8px 24px rgba(15,40,25,.05);position:relative;overflow:hidden;min-width:0}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+.tieude{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#334155;margin:0 0 12px}
+.tieude .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex:none}
+.tieude .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:700;color:var(--mo);font-size:12.5px;text-align:right}
+.tang{color:var(--x1);font-weight:800}.giam{color:var(--do);font-weight:800}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.hero{background:#fff;color:var(--chu);border:1px solid var(--vien);border-top:4px solid #127f42}
+
+
+.hero .tieude .ic{background:#eef3f0}
+
+.hero{display:flex;flex-direction:column}.nhip{margin-top:auto;padding-top:16px;position:relative;z-index:1}.nhip .phu{font-weight:800;margin-bottom:6px}
+.so-to{font-size:54px;font-weight:900;letter-spacing:-.035em;line-height:1}
+.so-to small{font-size:22px;font-weight:800;opacity:.9;margin-left:6px;letter-spacing:0}
+.heroL{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;position:relative;z-index:1}
+.vong{position:relative;width:150px;height:150px}
+.vong .giua{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.vong .giua b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em}
+.vong .giua span{font-size:11.5px;opacity:.9;font-weight:700}
+.bp{display:inline-flex;align-items:center;gap:6px;background:#eef6f1;color:#127f42;border:1px solid #d6e9dd;padding:5px 11px;border-radius:999px;font-weight:800;font-size:13px}
+.bp.xau{background:#fbefee;border-color:#f1d5d2;color:#c0392b}
+.oNho{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;position:relative;z-index:1}
+.oNho div{background:#f6f8f7;border:1px solid #e8eeea;border-radius:14px;padding:10px 12px}
+.oNho span{display:block;font-size:11.5px;color:var(--mo);font-weight:700}
+.oNho b{font-size:19px;font-weight:900}
+.thanhH{height:12px;background:#e9efeb;border-radius:8px;position:relative;margin:14px 0 6px;z-index:1}
+.thanhH i{display:block;height:100%;border-radius:8px;background:#127f42}
+.thanhH b{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:#334155}
+.kpi{padding:16px 16px 12px}
+.kpi .dinh{display:none}
+.kpi .tieude{margin-bottom:8px}
+.gt-to{font-size:30px;font-weight:900;letter-spacing:-.025em;line-height:1.05}
+.gt-to small{font-size:14px;font-weight:800;color:var(--mo);margin-left:4px;letter-spacing:0}
+.kpi .ss{font-size:12.5px;color:var(--mo);margin-top:5px}
+.kpi svg{display:block;margin-top:8px}
+.dong{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #e8eeea;font-size:14px}
+.dong:first-child{border-top:0}
+.dong .ten{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dong .gt{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.hang{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;color:#fff}
+.vach{height:8px;background:#eef3f0;border-radius:6px;overflow:hidden;margin:2px 0 6px}
+.vach i{display:block;height:100%;border-radius:6px}
+.cot2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.cot2>div{min-width:0}
+.viec{margin:0;padding:0;list-style:none}
+.viec li{display:flex;gap:12px;padding:10px 12px;border-radius:14px;margin-bottom:8px;font-size:14px;line-height:1.45;background:var(--nn);border:1px solid var(--nv)}
+.viec li:last-child{margin-bottom:0}
+.viec li .so{width:26px;height:26px;border-radius:9px;background:var(--nm);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;flex:none}
+.bang{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.bang th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mo);font-weight:800;text-align:right;padding:10px;background:#f6f9f7}
+.bang th:first-child,.bang td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+.bang tbody tr{background:#fff}
+.bang td{padding:9px 10px;text-align:right;border-top:1px solid #eef2ef;white-space:nowrap}
+.bang .pt{display:inline-block;min-width:62px;text-align:center;padding:3px 8px;border-radius:8px;font-weight:800;font-size:12.5px}
+.cuon{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--vien)}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat3>div{border-radius:16px;padding:12px;background:var(--b)}
+.stat3 span{display:block;font-size:12px;font-weight:800;color:var(--c);opacity:.9}
+.stat3 b{font-size:22px;font-weight:900;letter-spacing:-.02em;color:var(--c)}
+.donut{display:flex;align-items:center;gap:18px}
+.donut .ds{flex:1;min-width:0}
+.cham{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;flex:none}
+.chuthich{font-size:12.5px;color:var(--mo);display:flex;gap:8px 14px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.chuthich i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg text{font-family:inherit}
+.chan{font-size:12px;color:var(--mo);text-align:center;margin-top:22px}
+.trong{color:var(--mo);font-size:14px;padding:14px;text-align:center;background:#f7faf8;border-radius:12px}
+.muc{grid-column:span 12;display:flex;align-items:center;gap:10px;margin:10px 2px -2px;font-size:15px;font-weight:900;color:#1e293b}
+.muc:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#cfe9d8,transparent);border-radius:2px}
+.cotP{display:grid;gap:14px;align-content:start}
+@media(max-width:980px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+@media(max-width:820px){
+  .khung{padding:0 12px 60px}
+  .dau{position:sticky;top:0;z-index:20;margin:0 -12px 12px;padding:10px 12px;background:rgba(243,247,244,.93);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--vien);gap:10px}
+  .logo .o{width:38px;height:38px;font-size:13px;border-radius:12px}
+  h1{font-size:17px}.phu{font-size:12px}.nho{font-size:10.5px}
+  .tab{width:100%}.tab button{flex:1;padding:10px 4px;font-size:13px}
+  .luoi{gap:10px}
+  .the{border-radius:18px;padding:14px}
+  .so-to{font-size:40px}.so-to small{font-size:17px}
+  .vong{width:108px;height:108px}.vong .giua b{font-size:22px}.vong .giua span{font-size:9.5px}
+  .heroL{gap:8px}
+  .oNho{gap:6px}.oNho div{padding:8px}.oNho b{font-size:15px}.oNho span{font-size:10.5px}
+  .kpi{padding:12px 12px 8px}.gt-to{font-size:22px}.gt-to small{font-size:11.5px}.kpi .ss{font-size:11.5px}
+  .kpi .tieude{font-size:10.5px;gap:6px;letter-spacing:.02em}.kpi .tieude .ic{width:22px;height:22px;font-size:12px;border-radius:7px}
+  .cot2{grid-template-columns:1fr;gap:14px}
+  .stat3{gap:7px}.stat3 b{font-size:16px}.stat3>div{padding:9px}.stat3 span{font-size:11px}
+  .donut{flex-direction:column;align-items:stretch}.donut svg{align-self:center}
+  .viec li{font-size:13.5px;padding:9px 10px}
+  .muc{font-size:14px;margin-top:6px}
+  .tieude{font-size:11.5px}.tieude .r{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="khung">
+  <div class="dau">
+    <div class="logo"><div class="o">BHX</div><div><div class="nho">Bách Hóa Xanh · Sóc Trăng</div><h1 id="ten">…</h1><div class="phu" id="capnhat"></div></div></div>
+    <div class="tab" id="tab"></div>
+  </div>
+  <div class="luoi" id="noidung"></div>
+  <div class="chan">Số lấy tự động từ POS mỗi giờ · doanh thu chưa VAT · cùng kỳ = cùng số ngày tháng trước</div>
+</div>
+<script>
+const tr=(v,d=1)=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ty=(v)=>(v/1e9).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sl=(v)=>Number(v).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const p1=(v)=>v.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pt=(a,b)=>b?(a/b-1)*100:0;
+const mui=(p)=>`<span class="${p>=0?'tang':'giam'}">${p>=0?'▲':'▼'} ${p1(Math.abs(p))}%</span>`;
+const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const z=(d)=>String(d).padStart(2,'0');
+const MAU=['#127f42','#4aa36f','#86c49d','#b9dcc6','#64748b','#94a3b8','#cbd5e1','#e2e8f0'];
+let D=null,chon='8104',uid=0;const HEP=()=>window.innerWidth<600;
+
+function spark(arr,mau,ck){
+  const w=220,h=46;if(!arr.length)return'';const all=[...arr,...(ck||[])],mx=Math.max(...all,1),mn=Math.min(...all,0);
+  const xy=(a)=>a.map((v,i)=>[a.length>1?i*(w-6)/(Math.max(arr.length,a.length)-1)+3:w/2,h-4-(h-10)*(v-mn)/((mx-mn)||1)]);
+  const l=(a)=>xy(a).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const pts=xy(arr),id='g'+(uid++);
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${mau}" stop-opacity=".35"/><stop offset="1" stop-color="${mau}" stop-opacity="0"/></linearGradient></defs>
+  ${ck&&ck.length?`<path d="${l(ck)}" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`:''}
+  <path d="${l(arr)} L${pts[pts.length-1][0]} ${h} L${pts[0][0]} ${h} Z" fill="url(#${id})"/><path d="${l(arr)}" fill="none" stroke="${mau}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function vong(phan,tg){
+  const r=62,c=2*Math.PI*r,v=Math.min(phan,100)/100*c,a=Math.min(tg,100)/100*2*Math.PI-Math.PI/2,x=75+r*Math.cos(a),y=75+r*Math.sin(a);
+  return `<div class="vong"><svg viewBox="0 0 150 150" width="100%" height="100%"><defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#127f42"/><stop offset="1" stop-color="#127f42"/></linearGradient></defs>
+  <circle cx="75" cy="75" r="${r}" fill="none" stroke="#e9efeb" stroke-width="13"/>
+  <circle cx="75" cy="75" r="${r}" fill="none" stroke="url(#vg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${v} ${c}" transform="rotate(-90 75 75)"/>
+  <circle cx="${x}" cy="${y}" r="6" fill="#334155" stroke="#fff" stroke-width="1.5"/></svg>
+  <div class="giua"><div><b>${p1(phan)}%</b><span>mục tiêu tháng</span></div></div></div>`;
+}
+function bieuDoNgay(s){
+  const n=Math.max(s.ngay.length,7),w=HEP()?420:760,h=HEP()?230:250,p=10,bw=(w-p*2)/n;
+  const mx=Math.max(1,...s.ngay.map(x=>x.dt),...s.cungKy.filter(x=>x.d<=n).map(x=>x.dt));
+  const can=s.canMoiNgay,yC=h-28-(h-58)*can/mx;let o=`<defs><linearGradient id="cx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3bb273"/><stop offset="1" stop-color="#127f42"/></linearGradient><linearGradient id="cd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1a3a3"/><stop offset="1" stop-color="#d9534f"/></linearGradient></defs>`;
+  for(let d=1;d<=n;d++){const a=s.ngay.find(x=>x.d===d),b=s.cungKy.find(x=>x.d===d),x=p+(d-1)*bw;
+    const hb=b?(h-58)*b.dt/mx:0,ha=a?(h-58)*a.dt/mx:0,nay=a&&a.d===D.homNay,xau=a&&b&&!nay&&a.dt<b.dt;
+    o+=`<rect x="${x+bw*.14}" y="${h-28-hb}" width="${bw*.3}" height="${hb}" rx="5" fill="#dfe6e2"/>`;
+    if(a)o+=`<rect x="${x+bw*.48}" y="${h-28-ha}" width="${bw*.34}" height="${ha}" rx="5" fill="${nay?'#cfe5d7':'#127f42'}"/>`;
+    if(a&&!nay)o+=`<text x="${x+bw*.65}" y="${h-34-ha}" font-size="14" font-weight="800" text-anchor="middle" fill="#334155">${Math.round(a.dt/1e6)}</text>`;
+    if(a&&b&&!nay){const q=pt(a.dt,b.dt);o+=HEP()?`<text x="${x+bw/2}" y="${h-6}" font-size="12" font-weight="800" text-anchor="middle" fill="${q>=0?'#057a34':'#e03131'}">${z(d)}</text>`:`<text x="${x+bw/2}" y="${h-6}" font-size="12.5" text-anchor="middle"><tspan font-weight="800" fill="#334155">${z(d)}</tspan><tspan dx="4" fill="${q>=0?'#057a34':'#e03131'}" font-weight="700">${q>=0?'+':''}${Math.round(q)}%</tspan></text>`;}
+    else o+=`<text x="${x+bw/2}" y="${h-6}" font-size="12.5" font-weight="800" text-anchor="middle" fill="#334155">${z(d)}${nay&&!HEP()?' (nay)':''}</text>`;}
+  if(can<=mx*1.02)o+=`<line x1="${p}" x2="${w-p}" y1="${yC}" y2="${yC}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/><rect x="${w-p-150}" y="${yC-22}" width="150" height="19" rx="6" fill="#f1f5f9"/><text x="${w-p-75}" y="${yC-8}" font-size="12.5" font-weight="800" text-anchor="middle" fill="#475569">cần ${tr(can)} tr/ngày</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Doanh thu từng ngày">${o}</svg>
+  <div class="chuthich"><span><i style="background:#127f42"></i>tháng này</span><span><i style="background:#dfe6e2"></i>cùng ngày tháng trước</span><span><i style="background:#94a3b8;height:3px;vertical-align:3px"></i>mức cần mỗi ngày</span></div>`;
+}
+function bieuDoGio(g){
+  if(!g)return '<div class="trong">Chưa có số bill theo giờ.</div>';
+  const tu=6,den=21,n=den-tu+1,w=HEP()?440:760,h=HEP()?220:250,p=6,bw=(w-p*2)/n,mx=Math.max(1,...g.bill),dinh=g.bill.indexOf(Math.max(...g.bill));let o='';
+  const mau=(v)=>v/mx>.85?'#0b5e30':'#7fbf97';
+  for(let i=0;i<n;i++){const k=tu+i,v=g.bill[k]||0,hh=(h-52)*v/mx,x=p+i*bw;
+    o+=`<rect x="${x+bw*.12}" y="${h-24-hh}" width="${bw*.76}" height="${Math.max(hh,2)}" rx="6" fill="${mau(v)}"/>`;
+    if(v)o+=`<text x="${x+bw/2}" y="${h-29-hh}" font-size="15" font-weight="800" text-anchor="middle" fill="#334155">${Math.round(v)}</text>`;
+    o+=`<text x="${x+bw/2}" y="${h-6}" font-size="14" text-anchor="middle" fill="${k===dinh?'#e03131':'#64748b'}" font-weight="${k===dinh?800:600}">${k}h</text>`;}
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Bill theo giờ">${o}</svg>
+  <div class="chuthich"><span class="chip" style="background:#eef3f0;color:#127f42">Cao điểm ${dinh}h–${dinh+1}h · ${Math.round(g.bill[dinh])} bill · ${tr(g.tien[dinh]||0)} tr</span><span>TB mỗi ngày · ${g.soNgay} ngày đã chốt</span></div>`;
+}
+function nhip(s){
+  const ds=s.ngay.filter(x=>x.d<D.homNay).slice(-10);if(!ds.length)return'';const w=HEP()?360:700,h=HEP()?100:170,bw=w/ds.length,mx=Math.max(...ds.map(x=>x.dt),s.canMoiNgay)||1;let o='';
+  const yC=h-20-(h-34)*s.canMoiNgay/mx;
+  ds.forEach((a,i)=>{const hh=(h-34)*a.dt/mx,ok=a.dt>=s.canMoiNgay;o+=`<rect x="${i*bw+bw*.2}" y="${h-20-hh}" width="${bw*.6}" height="${hh}" rx="5" fill="${ok?'#127f42':'#b9d7c4'}"/><text x="${i*bw+bw/2}" y="${h-4}" font-size="12" font-weight="700" text-anchor="middle" fill="#64748b">${z(a.d)}</text><text x="${i*bw+bw/2}" y="${h-24-hh}" font-size="12" font-weight="800" text-anchor="middle" fill="#334155">${Math.round(a.dt/1e6)}</text>`;});
+  o+=`<line x1="0" x2="${w}" y1="${yC}" y2="${yC}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+  return `<div class="nhip"><div class="phu">Nhịp từng ngày (triệu) · vạch xám = mức cần ${tr(s.canMoiNgay)} tr</div><svg viewBox="0 0 ${w} ${h}" width="100%">${o}</svg></div>`;
+}
+function donut(ds,tong,nhan){
+  const r=58,c=2*Math.PI*r;let off=0,o='';
+  ds.forEach((x,i)=>{const v=x.v/tong*c;o+=`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${MAU[i%MAU.length]}" stroke-width="22" stroke-dasharray="${Math.max(v-2,0.5)} ${c}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=v;});
+  return `<svg viewBox="0 0 160 160" width="150" height="150" style="flex:none">${o}<text x="80" y="78" text-anchor="middle" font-size="22" font-weight="900" fill="#14211a">${nhan[0]}</text><text x="80" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">${nhan[1]}</text></svg>`;
+}
+const the=(cls,ic,m,tieu,r,noi)=>`<div class="the ${cls}"><div class="tieude"><span class="ic" style="background:${m[1]};color:${m[0]}">${ic}</span>${tieu}${r?`<span class="r">${r}</span>`:''}</div>${noi}</div>`;
+const tenShop=(x)=>x.shop?` <span class="chip" style="background:#f1f5f9;color:#475569;padding:1px 7px;font-size:11px">${esc(x.shop)}</span>`:'';
+
+function ve(){
+  const s=D.shops[chon];if(!s)return;uid=0;
+  document.getElementById('ten').textContent=s.ten;
+  const n=s.soNgayChot,th=D.thang.slice(0,2);
+  document.getElementById('capnhat').textContent=`Cập nhật ${D.capNhat.slice(11)} · ${D.capNhat.slice(8,10)}/${D.capNhat.slice(5,7)} · lũy kế tới hết ${z(n)}/${th}`;
+  document.getElementById('tab').innerHTML=['8104','29778','tong'].filter(k=>D.shops[k]).map(k=>`<button class="${k===chon?'chon':''}" data-k="${k}">${esc(D.shops[k].gon)}</button>`).join('');
+  const xong=s.ngay.filter(x=>x.d<D.homNay),ck=s.cungKy.filter(x=>x.d<=n);
+  const pDT=pt(s.lk.dt,s.lkCK.dt),phan=s.lk.dt/s.target*100,tg=n/D.soNgayThang*100;
+  const gtb=s.lk.bill?s.lk.dt/s.lk.bill:0,gtbCK=s.lkCK.bill?s.lkCK.dt/s.lkCK.bill:0,hn=s.homNayTam,h=[];
+  h.push(`<div class="the hero c8"><div class="tieude"><span class="ic">💰</span>Doanh thu lũy kế 01–${z(n)}/${th}</div>
+   <div class="heroL"><div>
+     <div class="so-to">${tr(s.lk.dt,1)}<small>triệu</small></div>
+     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><span class="bp ${pDT<0?'xau':''}">${pDT>=0?'▲':'▼'} ${p1(Math.abs(pDT))}% so cùng kỳ</span><span class="bp ${pDT<0?'xau':''}">${s.lk.dt>=s.lkCK.dt?'+':'−'}${tr(Math.abs(s.lk.dt-s.lkCK.dt))} tr</span></div>
+     <div class="thanhH"><i style="width:${Math.min(100,phan)}%"></i><b style="left:calc(${Math.min(100,tg)}% - 1px)"></b></div>
+     <div class="phu">Mục tiêu <b>${ty(s.target)} tỷ</b> · đạt <b>${p1(phan)}%</b> · thời gian đã qua ${Math.round(tg)}% (vạch đen)</div>
+   </div>${vong(phan,tg)}</div>
+   <div class="oNho"><div><span>Dự kiến cả tháng</span><b>${ty(s.duKien)} tỷ</b><span>${p1(s.duKien/s.target*100)}% mục tiêu</span></div>
+   <div><span>Cần mỗi ngày</span><b>${tr(s.canMoiNgay)} tr</b><span>còn ${D.soNgayThang-n} ngày</span></div>
+   <div><span>Đang mỗi ngày</span><b>${tr(s.dangMoiNgay)} tr</b><span>${s.dangMoiNgay>=s.canMoiNgay?'✅ đủ nhịp':'⚠️ thiếu '+tr(s.canMoiNgay-s.dangMoiNgay)+' tr'}</span></div></div>${nhip(s)}</div>`);
+  const mV=[['#127f42','#fbfcfb','#e9eeeb']];
+  h.push(`<div class="c4 cotP">
+    ${the('','⏱️',['#127f42','#eef3f0'],'Hôm nay '+z(D.homNay)+'/'+th,'đang bán',`<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="gt-to">${hn?tr(hn.dt):'0,0'}<small>triệu</small></div><span class="chip" style="background:#f1f5f9;color:#334155">${hn?sl(hn.bill):0} bill</span></div>
+      <div class="vach" style="margin-top:10px;height:10px"><i style="width:${hn?Math.min(100,hn.dt/(s.canMoiNgay||1)*100):0}%;background:#127f42"></i></div>
+      <div class="phu">Được ${hn?Math.round(hn.dt/(s.canMoiNgay||1)*100):0}% mức cần ${tr(s.canMoiNgay)} tr/ngày (chưa chốt ngày)</div>`)}
+    ${the('','🎯',['#127f42','#eef3f0'],'Việc cần làm',s.viec.length+' việc',s.viec.length?`<ol class="viec">${s.viec.map((v,i)=>{const m=mV[0];return `<li style="--nm:${m[0]};--nn:${m[1]};--nv:${m[2]}"><span class="so">${i+1}</span><span>${esc(v)}</span></li>`}).join('')}</ol>`:'<div class="trong">Không có cảnh báo 👍</div>')}
+  </div>`);
+  const kp=(ic,m,mn,tieu,gt,don,ss,arr,ckA)=>`<div class="the kpi c3"><div class="dinh" style="--m:${m}"></div><div class="tieude"><span class="ic" style="background:${mn};color:${m}">${ic}</span>${tieu}</div><div class="gt-to">${gt}<small>${don}</small></div><div class="ss">${ss}</div>${spark(arr,m,ckA)}</div>`;
+  h.push(kp('🛒','#127f42','#eef3f0','Doanh thu TB/ngày',tr(s.dangMoiNgay),'tr',`${mui(pt(s.dangMoiNgay,s.lkCK.dt/(ck.length||1)))} so cùng kỳ`,xong.map(x=>x.dt),ck.map(x=>x.dt)));
+  h.push(kp('📱','#127f42','#eef3f0','Online lũy kế',tr(s.lk.dtOn),'tr',`${mui(pt(s.lk.dtOn,s.lkCK.dtOn))} · ${p1(s.lk.dt?s.lk.dtOn/s.lk.dt*100:0)}% DT`,xong.map(x=>x.dtOn),ck.map(x=>x.dtOn)));
+  h.push(kp('🧾','#127f42','#eef3f0','Lượt bill lũy kế',sl(s.lk.bill),'bill',`${mui(pt(s.lk.bill,s.lkCK.bill))} · ${Math.round(s.lk.bill/(n||1))}/ngày`,xong.map(x=>x.bill),ck.map(x=>x.bill)));
+  h.push(kp('💳','#127f42','#eef3f0','Giá trị bill',Math.round(gtb/1000),'nghìn',`${mui(pt(gtb,gtbCK))} · CK ${Math.round(gtbCK/1000)}k`,xong.map(x=>x.bill?x.dt/x.bill:0),ck.map(x=>x.bill?x.dt/x.bill:0)));
+  h.push(`<div class="muc">📊 Doanh thu & khách hàng</div>`);
+  h.push(the('c7','📅',['#127f42','#eef3f0'],'Doanh thu từng ngày','triệu · so cùng ngày tháng trước',bieuDoNgay(s)));
+  h.push(the('c5','⏰',['#127f42','#eef3f0'],'Khách theo giờ','bill trung bình/ngày',bieuDoGio(s.theoGio)));
+  const dN=s.ngay.map(a=>{const b=s.cungKy.find(x=>x.d===a.d),nay=a.d===D.homNay,q=b?pt(a.dt,b.dt):0,gb=a.bill?a.dt/a.bill:0;
+    return `<tr${nay?' style="background:#f8faf9"':''}><td><b>${z(a.d)}/${th}</b>${nay?' <span class="chip" style="background:#f1f5f9;color:#475569;padding:2px 7px">đang bán</span>':''}</td><td><b>${tr(a.dt)}</b></td><td style="color:#64748b">${b?tr(b.dt):'–'}</td><td>${b&&!nay?`<span class="pt" style="background:${q>=0?'#e8f7ee':'#ffe9e9'};color:${q>=0?'#057a34':'#e03131'}">${q>=0?'+':''}${p1(q)}%</span>`:'–'}</td><td>${sl(a.bill)}</td><td>${Math.round(gb/1000)}k</td><td style="font-weight:700">${tr(a.dtOn)}</td><td>${!nay?(a.dt>=s.canMoiNgay?'<span class="chip" style="background:#e8f7ee;color:#057a34">✓ đạt</span>':'<span class="chip" style="background:#f8f1f0;color:#b03a2e">thiếu '+tr(s.canMoiNgay-a.dt)+'</span>'):''}</td></tr>`;}).join('');
+  h.push(the('c12','🗓️',['#127f42','#eef3f0'],'Chi tiết từng ngày','triệu đồng · vuốt ngang trên điện thoại',`<div class="cuon"><table class="bang"><thead><tr><th>Ngày</th><th>Doanh thu</th><th>Cùng kỳ</th><th>So sánh</th><th>Bill</th><th>Giá trị bill</th><th>Online</th><th>So mức cần</th></tr></thead><tbody>${dN}
+    <tr style="background:#f1f8f3"><td><b>Lũy kế ${n} ngày</b></td><td><b>${tr(s.lk.dt)}</b></td><td style="color:#64748b">${tr(s.lkCK.dt)}</td><td><span class="pt" style="background:${pDT>=0?'#e8f7ee':'#ffe9e9'};color:${pDT>=0?'#057a34':'#e03131'}">${pDT>=0?'+':''}${p1(pDT)}%</span></td><td><b>${sl(s.lk.bill)}</b></td><td><b>${Math.round(gtb/1000)}k</b></td><td style="font-weight:800">${tr(s.lk.dtOn)}</td><td></td></tr></tbody></table></div>`));
+  h.push(`<div class="muc">🥬 Fresh & vận hành</div>`);
+  if(s.fresh&&s.fresh.length){const tong=s.fresh.reduce((t,x)=>t+x.dt,0);
+    h.push(the('c6','🥩',['#127f42','#eef3f0'],'Doanh thu Fresh tháng này',tr(tong)+' tr',`<div class="donut">${donut(s.fresh.map(x=>({v:x.dt})),tong,[tr(tong,0),'triệu'])}<div class="ds">${s.fresh.map((x,i)=>`<div class="dong"><span class="ten" style="display:flex;align-items:center"><span class="cham" style="background:${MAU[i%MAU.length]}"></span>${esc(x.nganh)}</span><span class="gt">${tr(x.dt)} tr <span style="color:#94a3b8;font-weight:700;font-size:12px">${Math.round(x.dt/tong*100)}%</span></span></div>`).join('')}</div></div>`));}
+  if(s.mmkk){const m=s.mmkk,mx=Math.max(1,...m.theoNganh.map(x=>Math.abs(x.tien)));
+    h.push(the('c6','🔍',['#127f42','#eef3f0'],'Mất mát kiểm kê tháng này',m.soDong+' dòng kiểm',`<div class="stat3"><div style="--b:#f6f8f7;--c:#c92a2a"><span>Mất</span><b>${tr(m.tienMat,2)} tr</b></div><div style="--b:#f6f8f7;--c:#057a34"><span>Dư</span><b>${tr(m.tienDu,2)} tr</b></div><div style="--b:#f6f8f7;--c:#334155"><span>Ròng</span><b>${tr(m.rong,2)} tr</b></div></div>
+      ${m.theoNganh.map(x=>`<div class="dong" style="border:0;padding:4px 0 0"><span class="ten">${esc(x.ten)}</span><span class="gt ${x.tien>0?'giam':'tang'}">${x.tien>0?'−':'+'}${tr(Math.abs(x.tien),2)} tr</span></div><div class="vach"><i style="width:${Math.abs(x.tien)/mx*100}%;background:${x.tien>0?'#d98880':'#7fbf97'}"></i></div>`).join('')}`));
+    h.push(the('c6','📦',['#127f42','#eef3f0'],'Sản phẩm mất nhiều tiền nhất','SL · tiền',m.topSP.length?m.topSP.map((x,i)=>`<div class="dong"><span class="hang" style="background:${i<3?'#334155':'#cbd5e1'}">${i+1}</span><span class="ten">${esc(x.ten)}${tenShop(x)}</span><span class="gt">${sl(x.sl)} · <span class="giam">${tr(x.tien,2)} tr</span></span></div>`).join(''):'<div class="trong">Không có mất mát.</div>'));}
+  if(s.huyGG){const g=s.huyGG,tongLy=g.lyDo.reduce((t,x)=>t+x.phieu,0);
+    h.push(the('c6','🗑️',['#127f42','#eef3f0'],'Hủy · giảm giá · cận date',g.soPhieu+' phiếu',`<div class="stat3"><div style="--b:#f6f8f7;--c:#c92a2a"><span>SL hủy</span><b>${sl(g.slHuy)}</b></div><div style="--b:#f6f8f7;--c:#334155"><span>SL giảm giá</span><b>${sl(g.slGG)}</b></div><div style="--b:#f6f8f7;--c:#334155"><span>Phiếu xử lý</span><b>${sl(tongLy)}</b></div></div>
+      ${tongLy?`<div class="donut">${donut(g.lyDo.map(x=>({v:x.phieu})),tongLy,[tongLy,'phiếu'])}<div class="ds">${g.lyDo.map((x,i)=>`<div class="dong"><span class="ten" style="display:flex;align-items:center"><span class="cham" style="background:${MAU[i%MAU.length]}"></span>${esc(x.ten)}</span><span class="gt">${x.phieu}</span></div>`).join('')}</div></div>`:'<div class="trong">Tháng này chưa có phiếu hủy / giảm giá.</div>'}`));
+    const ds=(arr,mau)=>arr.length?arr.map((x,i)=>`<div class="dong"><span class="hang" style="background:${i<3?mau:'#adb5bd'}">${i+1}</span><span class="ten">${esc(x.ten)}${tenShop(x)}</span><span class="gt" style="color:${mau}">${sl(x.sl)}</span></div>`).join(''):'<div class="trong">Không có.</div>';
+    h.push(the('c12','📋',['#127f42','#eef3f0'],'Top hủy & giảm giá','số lượng',`<div class="cot2"><div><div class="chip" style="background:#f1f5f9;color:#334155;margin-bottom:6px">Hủy nhiều nhất</div>${ds(g.topHuy.slice(0,6),'#334155')}</div><div><div class="chip" style="background:#f1f5f9;color:#334155;margin-bottom:6px">Giảm giá nhiều nhất</div>${ds(g.topGG.slice(0,6),'#334155')}</div></div>`));}
+  if(s.ton){const t=s.ton;
+    h.push(the('c12','🏬',['#127f42','#eef3f0'],'Tồn kho',sl(t.coTon)+' mã có tồn',`<div class="stat3"><div style="--b:#f6f8f7;--c:#334155"><span>Mã có tồn</span><b>${sl(t.coTon)}</b></div><div style="--b:#f6f8f7;--c:#c92a2a"><span>Tồn âm</span><b>${t.soAm}</b></div><div style="--b:#f6f8f7;--c:#334155"><span>Đang bán mà hết</span><b>${t.soHet}</b></div></div>
+      <div class="cot2"><div><div class="chip" style="background:#f1f5f9;color:#334155;margin-bottom:6px">Tồn âm nhiều nhất</div>${t.topAm.map((x,i)=>`<div class="dong"><span class="hang" style="background:${i<3?'#334155':'#cbd5e1'}">${i+1}</span><span class="ten">${esc(x.ten)}${tenShop(x)}</span><span class="gt giam">${sl(x.ton)}</span></div>`).join('')||'<div class="trong">Không có.</div>'}</div>
+      <div><div class="chip" style="background:#f1f5f9;color:#334155;margin-bottom:6px">Hết hàng theo ngành (số mã)</div>${t.hetTheoNganh.map(x=>`<div class="dong"><span class="ten">${esc(x.ten)}</span><span class="gt">${x.ma}</span></div>`).join('')||'<div class="trong">Không có.</div>'}</div></div>`));}
+  document.getElementById('noidung').innerHTML=h.join('');
+}
+document.getElementById('tab').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k){chon=b.dataset.k;ve();window.scrollTo({top:0,behavior:'smooth'});}});
+let rs;window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>D&&ve(),200)});
+(window.DATA?Promise.resolve(window.DATA):fetch('data.json?'+Date.now()).then(r=>r.json())).then(j=>{D=j;ve();}).catch(()=>{document.getElementById('noidung').innerHTML='<div class="the c12">Chưa tải được số liệu.</div>'});
+</script>
+</body>
+</html>
