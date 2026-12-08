@@ -191,6 +191,19 @@ function donut(ds,tong,nhan){
   ds.forEach((x,i)=>{const v=x.v/tong*c;o+=`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${MAU[i%MAU.length]}" stroke-width="22" stroke-dasharray="${Math.max(v-2,0.5)} ${c}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=v;});
   return `<svg viewBox="0 0 160 160" width="150" height="150" style="flex:none">${o}<text x="80" y="78" text-anchor="middle" font-size="22" font-weight="900" fill="#14211a">${nhan[0]}</text><text x="80" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">${nhan[1]}</text></svg>`;
 }
+function theThiDua(td,ten){
+  if(!td)return '';const n=td.nam,o=[];
+  o.push(the('c6','🏆',['#127f42','#eef3f0'],'Thi đua ngành hàng T12'+(ten?' · '+esc(ten):''),'đạt '+td.ctDat+' chương trình',td.nganh.map(x=>`<div style="margin:6px 0 12px"><div class="dong" style="border:0;padding:0 0 4px"><span class="ten"><b>${esc(x.ten)}</b></span><span class="gt ${x.dat?'tang':x.pt<80?'giam':''}">${x.pt}%</span></div><div class="vach" style="height:10px"><i style="width:${Math.min(100,x.pt/130*100)}%;background:${x.dat?'#127f42':x.pt<80?'#d98880':'#7fbf97'}"></i></div><div class="phu">${x.dat?'✓ ':''}${esc(x.ghi)}</div></div>`).join('')+`<div class="phu">% dự kiến cuối tháng so mốc của từng ngành · nguồn: Sức khỏe Siêu thị (cập nhật ${esc(D.thiDua.luc)})</div>`));
+  if(n){const ok1=n.tangTruong>=n.canTT,ok2=n.ngNhap>=n.canNG,pDT=Math.min(100,n.lk/n.target*100);
+  o.push(the('c6','🍄',['#127f42','#eef3f0'],'Thi đua nấm QLST'+(ten?' · '+esc(ten):''),'còn '+D.thiDua.conNgay+' ngày',`<div class="stat3"><div style="--b:#f6f8f7;--c:#334155"><span>Hạng hiện tại</span><b>${n.hang}<small style="font-size:13px;color:#64748b">/${n.tong}</small></b></div><div style="--b:#f6f8f7;--c:${ok1?'#127f42':'#c92a2a'}"><span>Tăng trưởng dự kiến</span><b>${p1(n.tangTruong)}%</b></div><div style="--b:#f6f8f7;--c:${ok2?'#127f42':'#c92a2a'}"><span>% nguyên giá/nhập</span><b>${p1(n.ngNhap)}%</b></div></div>
+  <div class="dong"><span class="ten">Mục tiêu: <b>${esc(n.mucTieu)}</b> (top ${n.topThuong} có thưởng)</span><span class="gt">mốc ${p1(n.mocTT)}%</span></div>
+  <div class="dong"><span class="ten">Điều kiện tăng trưởng ≥${n.canTT}%</span><span class="gt ${ok1?'tang':'giam'}">${ok1?'✓ đạt':'✗ chưa đạt'}</span></div>
+  <div class="dong"><span class="ten">Điều kiện nguyên giá/nhập ≥${n.canNG}%</span><span class="gt ${ok2?'tang':'giam'}">${ok2?'✓ đạt':'✗ thiếu '+p1(n.canNG-n.ngNhap)+'%'}</span></div>
+  <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:13.5px"><span>Doanh thu nấm <b>${p1(n.lk)}</b> / ${p1(n.target)} tr</span><span><b>${Math.round(pDT)}%</b></span></div>
+  <div class="vach" style="height:10px"><i style="width:${pDT}%;background:#127f42"></i></div>
+  <div class="phu">Dự kiến cuối tháng ${p1(n.duKien)} tr · còn thiếu ${p1(n.conThieu)} tr · cần <b class="${n.tbNgay>=n.canNgay?'tang':'giam'}">${n.canNgay.toLocaleString('vi-VN',{maximumFractionDigits:3})} tr/ngày</b>, đang ${n.tbNgay.toLocaleString('vi-VN',{maximumFractionDigits:3})} tr/ngày</div>`));}
+  return o.join('');
+}
 const the=(cls,ic,m,tieu,r,noi)=>`<div class="the ${cls}"><div class="tieude"><span class="ic" style="background:${m[1]};color:${m[0]}">${ic}</span>${tieu}${r?`<span class="r">${r}</span>`:''}</div>${noi}</div>`;
 const tenShop=(x)=>x.shop?` <span class="chip" style="background:#f1f5f9;color:#475569;padding:1px 7px;font-size:11px">${esc(x.shop)}</span>`:'';
 
@@ -225,6 +238,8 @@ function ve(){
   h.push(kp('📱','#127f42','#eef3f0','Online lũy kế',tr(s.lk.dtOn),'tr',`${mui(pt(s.lk.dtOn,s.lkCK.dtOn))} · ${p1(s.lk.dt?s.lk.dtOn/s.lk.dt*100:0)}% DT`,xong.map(x=>x.dtOn),ck.map(x=>x.dtOn)));
   h.push(kp('🧾','#127f42','#eef3f0','Lượt bill lũy kế',sl(s.lk.bill),'bill',`${mui(pt(s.lk.bill,s.lkCK.bill))} · ${Math.round(s.lk.bill/(n||1))}/ngày`,xong.map(x=>x.bill),ck.map(x=>x.bill)));
   h.push(kp('💳','#127f42','#eef3f0','Giá trị bill',Math.round(gtb/1000),'nghìn',`${mui(pt(gtb,gtbCK))} · CK ${Math.round(gtbCK/1000)}k`,xong.map(x=>x.bill?x.dt/x.bill:0),ck.map(x=>x.bill?x.dt/x.bill:0)));
+  if(chon==='tong'){const a=D.shops['8104'],b=D.shops['29778'];if(a.thiDua||b.thiDua){h.push(`<div class="muc">🏆 Thi đua tháng ${th}</div>`);h.push(theThiDua(a.thiDua,a.gon)+theThiDua(b.thiDua,b.gon));}}
+  else if(s.thiDua){h.push(`<div class="muc">🏆 Thi đua tháng ${th}</div>`);h.push(theThiDua(s.thiDua,''));}
   h.push(`<div class="muc">📊 Doanh thu & khách hàng</div>`);
   h.push(the('c7','📅',['#127f42','#eef3f0'],'Doanh thu từng ngày','triệu · so cùng ngày tháng trước',bieuDoNgay(s)));
   h.push(the('c5','⏰',['#127f42','#eef3f0'],'Khách theo giờ','bill trung bình/ngày',bieuDoGio(s.theoGio)));
